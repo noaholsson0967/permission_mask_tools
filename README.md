@@ -52,3 +52,10 @@ Symlinks are followed by default, because that is what most callers expect.
 Pass `follow_symlinks=False` to inspect the link itself; on platforms where
 `chmod` on a symlink is not meaningful, the result reflects the link's own
 mode as reported by `os.stat(..., follow_symlinks=False)`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
